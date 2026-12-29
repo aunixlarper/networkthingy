@@ -1,0 +1,25 @@
+[package]
+name = "nwt"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+
+[[bin]]
+name = "nwt"
+path = "src/main.rs"
+
+[[bin]]
+name = "nwtd"
+path = "src/bin/nwtd.rs"
+
+[dependencies]
+crossterm = "0.28"
+dhcproto = "0.15.0"
+futures = "0.3.34"
+libc = "0.2.192"
+ratatui = "0.29"
+rtnetlink = "0.24.0"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tokio = { version = "1.42", features = ["full"] }
+toml = "0.8"
