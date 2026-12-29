@@ -1,0 +1,4 @@
+#!/bin/sh
+mkdir -p /run/nwt
+chmod 0755 /run/nwt
+exec /usr/bin/nwtd 2>&1
