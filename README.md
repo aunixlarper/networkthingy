@@ -38,3 +38,7 @@ sudo install -d -m 755 /etc/sv/nwtd
 sudo install -m 755 runit/nwtd/run /etc/sv/nwtd/run
 sudo ln -s /etc/sv/nwtd /var/service/
 ```
+
+## License
+
+This project is licensed under the MIT license. Check the LICENSE file for more details.
