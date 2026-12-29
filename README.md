@@ -14,7 +14,20 @@ Zero `NetworkManager`, zero `dhcpcd` — talks directly to Linux Netlink (`rtnet
 cargo build --release
 sudo install -m 755 target/release/nwt /usr/bin/nwt
 sudo install -m 755 target/release/nwtd /usr/bin/nwtd
+```
+## Service Activation
+```systemd
 sudo install -m 644 systemd/nwtd.service /etc/systemd/system/nwtd.service
 sudo systemctl daemon-reload
 sudo systemctl enable --now nwtd
+```
+```openrc
+sudo install -m 755 openrc/nwtd /etc/init.d/nwtd
+sudo rc-update add nwtd default
+sudo rc-service nwtd start
+```
+```runit
+sudo install -d -m 755 /etc/sv/nwtd
+sudo install -m 755 runit/nwtd/run /etc/sv/nwtd/run
+sudo ln -s /etc/sv/nwtd /var/service/
 ```
